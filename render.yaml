@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: bihar-tv-installation
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -c "from app import init_db; init_db()" && gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
